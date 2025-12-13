@@ -10,6 +10,7 @@ import (
 	"github.com/henrywhitaker3/aoc/internal/twentyfive/day5"
 	"github.com/henrywhitaker3/aoc/internal/twentyfive/day6"
 	"github.com/henrywhitaker3/aoc/internal/twentyfive/day7"
+	"github.com/henrywhitaker3/aoc/internal/twentyfive/day9"
 )
 
 func Register(r common.Registerer) {
@@ -27,4 +28,5 @@ func Register(r common.Registerer) {
 	r.Set(2025, 6, 2, day6.PartTwo)
 	r.Set(2025, 7, 1, day7.PartOne)
 	r.Set(2025, 7, 2, day7.PartTwo)
+	r.Set(2025, 9, 1, day9.PartOne)
 }
