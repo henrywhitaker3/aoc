@@ -37,8 +37,30 @@ func (l List) MostCommon(n int) []int {
 	return out
 }
 
-func (l List) Sum(n int) int {
-	mc := l.MostCommon(n)
+func (l List) LeastCommon(n int) []int {
+	out := []int{}
+	tmp := map[int]int{}
+	for _, v := range l {
+		tmp[v]++
+	}
+	keys := []int{}
+	for k := range tmp {
+		keys = append(keys, k)
+	}
+
+	sort.Slice(keys, func(i, j int) bool {
+		return tmp[keys[i]] < tmp[keys[j]]
+	})
+
+	for i := range n {
+		out = append(out, keys[i])
+	}
+
+	return out
+}
+
+func (l List) Sum(n int, sort func(int) []int) int {
+	mc := sort(n)
 
 	out := 0
 	for _, v := range mc {
@@ -80,7 +102,18 @@ func PartOne(ctx context.Context) error {
 		return fmt.Errorf("parse input: %w", err)
 	}
 
-	fmt.Println(list.Sum(3))
+	fmt.Println(list.Sum(3, list.MostCommon))
+
+	return nil
+}
+
+func PartTwo(ctx context.Context) error {
+	list, err := ParseData([]byte(input))
+	if err != nil {
+		return fmt.Errorf("parse input: %w", err)
+	}
+
+	fmt.Println(list.Sum(3, list.LeastCommon))
 
 	return nil
 }

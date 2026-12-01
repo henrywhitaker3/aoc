@@ -34,5 +34,12 @@ func TestItSums3MostCommon(t *testing.T) {
 	list, err := ParseData([]byte(sample))
 	require.Nil(t, err)
 
-	require.Equal(t, 186276, list.Sum(3))
+	require.Equal(t, 186276, list.Sum(3, list.MostCommon))
+}
+
+func TestItSums3LeastCommon(t *testing.T) {
+	list, err := ParseData([]byte(sample))
+	require.Nil(t, err)
+
+	require.Equal(t, 193050, list.Sum(3, list.LeastCommon))
 }
