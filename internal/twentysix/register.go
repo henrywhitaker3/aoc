@@ -1,0 +1,11 @@
+// Package twentysix
+package twentysix
+
+import (
+	"github.com/henrywhitaker3/aoc/internal/common"
+	"github.com/henrywhitaker3/aoc/internal/twentysix/day1"
+)
+
+func Register(r common.Registerer) {
+	r.Set(2026, 1, 1, day1.PartOne)
+}

@@ -11,12 +11,14 @@ import (
 
 	"github.com/henrywhitaker3/aoc/internal/twentyfive"
 	"github.com/henrywhitaker3/aoc/internal/twentyfour"
+	"github.com/henrywhitaker3/aoc/internal/twentysix"
 	"github.com/spf13/cobra"
 )
 
 func init() {
 	twentyfour.Register(solutions)
 	twentyfive.Register(solutions)
+	twentysix.Register(solutions)
 }
 
 var (
