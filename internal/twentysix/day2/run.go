@@ -52,6 +52,39 @@ func (p *Program) TravelTo(c Colour) int {
 	return 0
 }
 
+func (p *Program) costOfMovement(c Colour) int {
+	pos := p.current
+	cost := p.TravelTo(c)
+	p.current = pos
+	return cost
+}
+
+// SortMax sorts the input slice into an order of max distance
+func (p *Program) SortMax() {
+	initial := p.current
+	sorted := []Colour{}
+	used := []int{}
+	for range len(p.input) {
+		max := 0
+		maxIndex := 0
+		for ii, c := range p.input {
+			if slices.Contains(used, ii) {
+				continue
+			}
+			cost := p.costOfMovement(c)
+			if cost > max {
+				max = cost
+				maxIndex = ii
+			}
+		}
+		sorted = append(sorted, p.input[maxIndex])
+		used = append(used, maxIndex)
+		p.current = p.input[maxIndex]
+	}
+	p.input = sorted
+	p.current = initial
+}
+
 func ParseInstructions(data []byte) ([]Colour, error) {
 	out := []Colour{}
 	for _, char := range strings.Trim(string(data), "\n") {
@@ -90,5 +123,11 @@ func PartOne(ctx context.Context) error {
 }
 
 func PartTwo(ctx context.Context) error {
-	return fmt.Errorf("not done yet")
+	program, err := ParseData([]byte(input))
+	if err != nil {
+		return fmt.Errorf("parse input: %w", err)
+	}
+	program.SortMax()
+	fmt.Print(program.Travel())
+	return nil
 }

@@ -45,3 +45,32 @@ func TestItCalculatesMovement(t *testing.T) {
 		})
 	}
 }
+
+func TestItCalculatesMaxDistance(t *testing.T) {
+	tcs := []struct {
+		input    string
+		distance int
+	}{
+		{
+			input:    "vrvbvg",
+			distance: 33,
+		},
+		{
+			input:    "groovyyoyo",
+			distance: 55,
+		},
+		{
+			input:    "roygbvroygbvroygbv",
+			distance: 103,
+		},
+	}
+
+	for _, c := range tcs {
+		t.Run(c.input, func(t *testing.T) {
+			p, err := ParseData([]byte(c.input))
+			require.Nil(t, err)
+			p.SortMax()
+			require.Equal(t, c.distance, p.Travel())
+		})
+	}
+}
